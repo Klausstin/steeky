@@ -1,0 +1,7 @@
+# Configuración local del editor (servidor de prueba)
+.claude/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

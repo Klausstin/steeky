@@ -1,0 +1,72 @@
+# Steeky
+
+Creador de stickers para WhatsApp que funciona en el navegador. Sin cuenta y sin publicidad.
+
+**Usalo acá:** https://klausstin.github.io/steeky/
+
+![Cómo se hace un sticker con Steeky](docs/como-se-usa.png)
+
+## Qué hace
+
+- **Quita el fondo solo.** La IA corre en tu celu o tu compu: las fotos no se suben a ningún lado. La primera vez baja el modelo (unos 40 MB) y después queda guardado.
+- **Retoques:** goma, recuperar, varita para fondos lisos, zoom con dos dedos y formas (círculo, cuadrado, corazón).
+- **Borde blanco y sombra**, como los stickers de siempre, y **texto** con cinco letras, colores y contorno.
+- **Mis stickers:** todo queda guardado en el navegador, ordenado en **carpetas** y con filtro por formato. Se puede importar (archivos sueltos o un `.zip`, que si tiene carpetas las arma igual) y descargar varios juntos.
+
+## Los tres formatos
+
+| Formato | De qué | Qué sale |
+| --- | --- | --- |
+| **Estático** | Una foto o un cuadro de un video | WebP de 512 × 512, menos de 100 KB, fondo transparente |
+| **Animado** | Un video (sin sonido) | WebP animado de 512 × 512, hasta 10 s y 500 KB. También se puede bajar como video |
+| **Con sonido** | Un video | Video MP4 cuadrado con su sonido, para terminarlo en el editor de stickers de WhatsApp |
+
+WhatsApp solo deja agregar sonido a un sticker desde su propio editor, a partir de un video. Por eso, en el formato con sonido, Steeky te prepara el video (recortado, cuadrado, con texto y borde) y el sonido se agrega en WhatsApp: stickers → **Crear** → elegís el video → botón de sonido → **sonido original**.
+
+<p>
+  <img src="docs/video-formatos.png" alt="Steeky con un video cargado: selector de formato y tramo" width="280">
+  <img src="docs/mis-stickers-carpetas.png" alt="Mis stickers con carpetas" width="280">
+</p>
+
+## Pasar los stickers a WhatsApp
+
+- **Desde la compu:** en WhatsApp Web, abrí tu chat con vos mismo → Adjuntar → **Sticker** → elegí el archivo. Después, en el celu, tocá el sticker y elegí **Agregar a Favoritos**.
+- **Desde el celu:** tocá **Compartir** y mandátelo. Si llega como foto, en WhatsApp andá a los stickers → **Crear sticker** y elegí el PNG.
+
+### Traer los stickers que ya tenés en WhatsApp
+
+En Android, WhatsApp los guarda en `Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers`. En Steeky: **Mis stickers → Importar** y elegís los archivos de esa carpeta. En iPhone, WhatsApp no deja sacarlos como archivos.
+
+## Tenerla como app
+
+En el celu, abrí el link y elegí **Agregar a pantalla de inicio** en el menú del navegador. Funciona aunque no haya señal (salvo el recorte automático la primera vez).
+
+## Para correrla en tu compu
+
+No hace falta instalar nada: son archivos estáticos.
+
+```
+python -m http.server 5178
+```
+
+Y abrís http://localhost:5178.
+
+## Cómo está armada
+
+| Archivo | Qué hace |
+| --- | --- |
+| `index.html`, `styles.css` | La página y su diseño |
+| `js/app.js` | El editor: foto, video, herramientas y guardado |
+| `js/render.js` | Dibuja el sticker: imagen, formas, borde, sombra y texto |
+| `js/cutout.js` | Recorte automático, varita y máscaras |
+| `js/video.js` | Abrir videos, sacar cuadros y grabar el video con sonido |
+| `js/export.js` | WebP (estático y animado), MP4, ZIP, descargar y compartir |
+| `js/library.js` | Mis stickers: carpetas, filtros, importar y mover |
+| `js/store.js` | Guardado en el navegador (IndexedDB) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Para instalarla como app y usarla sin señal |
+
+Librerías que se cargan desde jsDelivr: [@imgly/background-removal](https://github.com/imgly/background-removal-js) (recorte con IA) y [@jsquash/webp](https://github.com/jamsinclair/jSquash) (WebP en navegadores que no lo traen, como Safari).
+
+## Licencia
+
+[AGPL-3.0](LICENSE), la misma que la librería de recorte que usa.

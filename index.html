@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steeky</title>
+<meta name="description" content="Hacé stickers para WhatsApp con tus fotos. Sin cuenta y sin publicidad.">
+<meta name="theme-color" content="#ff3e86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steeky">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Lilita+One&family=Luckiest+Guy&family=Nunito:wght@500;700;800&family=Pacifico&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"wasm-feature-detect":"https://cdn.jsdelivr.net/npm/wasm-feature-detect@1.8.0/dist/esm/index.js"}}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand"><span class="brand-word">Steeky</span></h1>
+  <nav class="top-actions" aria-label="Menú">
+    <button id="btn-help" class="chip" type="button">Ayuda con WhatsApp</button>
+    <button id="btn-gallery" class="chip chip-strong" type="button">Mis stickers <span id="gallery-count" class="count">0</span></button>
+  </nav>
+</header>
+
+<main class="editor">
+  <section class="stage-col" aria-label="Sticker">
+    <div class="stage" id="stage-box">
+      <canvas id="stage" width="512" height="512" aria-label="Vista previa del sticker (512 × 512)"></canvas>
+      <span class="badge" id="demo-badge">Ejemplo · elegí una foto</span>
+      <button class="zoom-reset" id="zoom-reset" type="button" hidden>Ver todo</button>
+      <div class="busy" id="busy" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="busy-text" role="status">Recortando…</p>
+        <div class="bar" id="busy-bar-wrap"><i id="busy-bar"></i></div>
+        <button id="busy-cancel" class="btn btn-plain btn-sm" type="button" hidden>Cancelar</button>
+      </div>
+      <div class="drop-hint" id="drop-hint" hidden>Soltá la foto o el video acá</div>
+    </div>
+    <div class="formats">
+      <div class="seg seg-format" id="format-seg" role="radiogroup" aria-label="Formato del sticker">
+        <button type="button" role="radio" data-format="static">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="10" r="1.6" fill="currentColor"/><path d="m6 18 5-5 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Estático
+        </button>
+        <button type="button" role="radio" data-format="animated">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+          Animado
+        </button>
+        <button type="button" role="radio" data-format="sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4.5 3.5v-11L7 10z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Con sonido
+        </button>
+      </div>
+      <p class="hint format-hint" id="format-hint"></p>
+    </div>
+    <div class="vbar" id="vbar" hidden>
+      <button id="v-play" class="play-btn" type="button" aria-label="Pausar" data-state="playing">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="vfields">
+        <div class="field">
+          <label class="label" for="v-start"><span id="v-start-label">Desde</span> <output id="v-start-out"></output></label>
+          <input type="range" id="v-start" min="0" max="10" step="1" value="0">
+        </div>
+        <div class="field" id="v-len-field">
+          <label class="label" for="v-len">Duración <output id="v-len-out"></output></label>
+          <input type="range" id="v-len" min="3" max="100" step="1" value="30">
+        </div>
+      </div>
+      <div class="vsound" id="v-sound-opts" hidden>
+        <label class="check" for="v-listen"><input type="checkbox" id="v-listen"> Escuchar mientras edito</label>
+        <div class="vbg">
+          <span class="label" id="v-bg-label">Fondo del video</span>
+          <div class="swatches swatches-sm" id="v-bg" role="radiogroup" aria-labelledby="v-bg-label"></div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <button id="btn-photo" class="btn btn-secondary" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.2-1.6c.3-.4.8-.6 1.3-.6h2.6c.5 0 1 .2 1.3.6L15.8 6h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Elegir foto o video
+      </button>
+      <input id="file" type="file" accept="image/*,video/*" hidden>
+      <button id="btn-save" class="btn btn-primary" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Guardar sticker
+      </button>
+    </div>
+    <p class="tip">También podés pegar una imagen con Ctrl+V o arrastrarla encima.</p>
+  </section>
+
+  <section class="panel" aria-label="Herramientas">
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" id="tab-cut" data-tab="cut" aria-controls="panel-cut">Recortar</button>
+      <button role="tab" type="button" id="tab-move" data-tab="move" aria-controls="panel-move">Ajustar</button>
+      <button role="tab" type="button" id="tab-border" data-tab="border" aria-controls="panel-border">Borde</button>
+      <button role="tab" type="button" id="tab-text" data-tab="text" aria-controls="panel-text">Texto</button>
+    </div>
+
+    <div class="tabpanel" id="panel-cut" role="tabpanel" aria-labelledby="tab-cut" hidden>
+      <div class="row" id="cut-video-row" hidden>
+        <button id="btn-auto-video" class="btn btn-accent" type="button">Quitar el fondo de cada cuadro</button>
+        <button id="btn-video-original" class="btn btn-plain" type="button" hidden>Volver al video original</button>
+      </div>
+      <div class="stack photo-only">
+        <div class="row">
+          <button id="btn-auto" class="btn btn-accent" type="button">Quitar fondo automático</button>
+          <button id="btn-reset-mask" class="btn btn-plain" type="button">Volver a la foto entera</button>
+        </div>
+        <div class="field">
+          <span class="label" id="tool-label">Herramienta</span>
+          <div class="seg" id="tool-seg" role="radiogroup" aria-labelledby="tool-label">
+            <button type="button" role="radio" data-tool="erase">Goma</button>
+            <button type="button" role="radio" data-tool="restore">Recuperar</button>
+            <button type="button" role="radio" data-tool="wand">Varita</button>
+          </div>
+        </div>
+        <div class="field" id="field-brush">
+          <label class="label" for="brush">Tamaño del pincel <output id="brush-out"></output></label>
+          <input type="range" id="brush" min="6" max="90" value="30">
+        </div>
+        <div class="field" id="field-tol" hidden>
+          <label class="label" for="tol">Parecido de color <output id="tol-out"></output></label>
+          <input type="range" id="tol" min="5" max="90" value="30">
+        </div>
+      </div>
+      <div class="field">
+        <span class="label" id="shape-label">Forma</span>
+        <div class="seg" id="shape-seg" role="radiogroup" aria-labelledby="shape-label">
+          <button type="button" role="radio" data-shape="free">Libre</button>
+          <button type="button" role="radio" data-shape="circle">Círculo</button>
+          <button type="button" role="radio" data-shape="square">Cuadrado</button>
+          <button type="button" role="radio" data-shape="heart">Corazón</button>
+        </div>
+      </div>
+      <div class="row photo-only">
+        <button id="btn-undo" class="btn btn-plain" type="button" disabled>Deshacer</button>
+      </div>
+      <p class="hint" id="cut-hint">Pasá el dedo por lo que sobra. Lo borrado queda transparentado para que lo veas. Con dos dedos (o la ruedita) hacés zoom.</p>
+    </div>
+
+    <div class="tabpanel" id="panel-move" role="tabpanel" aria-labelledby="tab-move" hidden>
+      <p class="hint">Arrastrá la imagen para moverla. Con dos dedos la agrandás y la girás.</p>
+      <div class="field">
+        <label class="label" for="scale">Tamaño <output id="scale-out"></output></label>
+        <input type="range" id="scale" min="10" max="400" value="100">
+      </div>
+      <div class="field">
+        <label class="label" for="rot">Giro <output id="rot-out"></output></label>
+        <input type="range" id="rot" min="-180" max="180" value="0">
+      </div>
+      <div class="row">
+        <button id="btn-fit" class="btn btn-plain" type="button">Centrar y encajar</button>
+        <button id="btn-flip" class="btn btn-plain" type="button">Espejar</button>
+      </div>
+    </div>
+
+    <div class="tabpanel" id="panel-border" role="tabpanel" aria-labelledby="tab-border" hidden>
+      <div class="field">
+        <label class="label" for="ow">Grosor del borde <output id="ow-out"></output></label>
+        <input type="range" id="ow" min="0" max="28" value="12">
+      </div>
+      <div class="field">
+        <span class="label" id="ow-color-label">Color del borde</span>
+        <div class="swatches" id="ow-colors" role="radiogroup" aria-labelledby="ow-color-label"></div>
+      </div>
+      <label class="check" for="shadow"><input type="checkbox" id="shadow" checked> Sombra suave</label>
+    </div>
+
+    <div class="tabpanel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+      <div class="field">
+        <label class="label" for="txt">Texto</label>
+        <textarea id="txt" rows="2" placeholder="Escribí algo… (Enter para otra línea)"></textarea>
+      </div>
+      <div class="row">
+        <button id="btn-addtext" class="btn btn-plain" type="button">Agregar otro texto</button>
+        <button id="btn-deltext" class="btn btn-plain btn-danger-text" type="button">Eliminar texto</button>
+      </div>
+      <div class="field">
+        <span class="label" id="font-label">Letra</span>
+        <div class="fonts" id="font-list" role="radiogroup" aria-labelledby="font-label"></div>
+      </div>
+      <div class="field">
+        <span class="label" id="fill-label">Color</span>
+        <div class="swatches" id="fill-colors" role="radiogroup" aria-labelledby="fill-label"></div>
+      </div>
+      <div class="field">
+        <span class="label" id="stroke-label">Contorno</span>
+        <div class="swatches" id="stroke-colors" role="radiogroup" aria-labelledby="stroke-label"></div>
+      </div>
+      <div class="field">
+        <label class="label" for="tsize">Tamaño <output id="tsize-out"></output></label>
+        <input type="range" id="tsize" min="20" max="180" value="64">
+      </div>
+      <div class="field">
+        <label class="label" for="ttilt">Inclinación <output id="ttilt-out"></output></label>
+        <input type="range" id="ttilt" min="-45" max="45" value="0">
+      </div>
+      <p class="hint">Arrastrá el texto sobre el sticker para ubicarlo.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-saved" class="sheet" aria-labelledby="saved-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="saved-title">¡Sticker listo!</h2>
+      <button class="close" type="button" data-close>Cerrar</button>
+    </div>
+    <div class="saved-body">
+      <div class="saved-preview checker">
+        <img id="saved-img" alt="Tu sticker">
+        <video id="saved-video" muted loop playsinline controls hidden></video>
+      </div>
+      <div class="saved-side">
+        <p class="meta" id="saved-meta"></p>
+        <p class="howto" id="saved-howto" hidden></p>
+        <p class="note">Quedó guardado en <strong>Mis stickers</strong>, en la carpeta:</p>
+        <div id="saved-folder"></div>
+        <div class="col-actions">
+          <button id="saved-share" class="btn btn-primary" type="button">Compartir</button>
+          <button id="saved-webp" class="btn btn-secondary" type="button">Descargar sticker (.webp)</button>
+          <button id="saved-asvideo" class="btn btn-plain" type="button" hidden>Descargar como video</button>
+          <button id="saved-png" class="btn btn-plain" type="button">Descargar PNG</button>
+          <button id="saved-help" class="link" type="button">¿Cómo lo paso a WhatsApp?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-gallery" class="sheet sheet-tall" aria-labelledby="gallery-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="gallery-title">Mis stickers</h2>
+      <div class="sheet-head-actions">
+        <button id="g-import" class="btn btn-accent btn-sm" type="button">Importar</button>
+        <button class="close" type="button" data-close>Cerrar</button>
+      </div>
+      <input id="import-file" type="file" accept="image/*,video/*,.webp,.zip,.wastickers" multiple hidden>
+    </div>
+    <div class="seg seg-compact" id="g-formats" role="radiogroup" aria-label="Formato">
+      <button type="button" role="radio" data-kind="all">Todos</button>
+      <button type="button" role="radio" data-kind="static">Estáticos</button>
+      <button type="button" role="radio" data-kind="animated">Animados</button>
+      <button type="button" role="radio" data-kind="sound">Con sonido</button>
+    </div>
+    <div class="folders" id="g-folders" role="group" aria-label="Carpetas"></div>
+    <div class="ftools" id="g-ftools" hidden>
+      <strong id="g-ftitle"></strong>
+      <button id="g-frename" class="link" type="button">Renombrar</button>
+      <button id="g-fdelete" class="link link-danger" type="button">Borrar carpeta</button>
+    </div>
+    <form class="g-form" id="g-form" hidden>
+      <input id="g-fname" maxlength="40" autocomplete="off" placeholder="Nombre de la carpeta (por ejemplo: Memes)" aria-label="Nombre de la carpeta">
+      <button id="g-fsubmit" class="btn btn-primary btn-sm" type="submit">Crear</button>
+      <button id="g-fcancel" class="btn btn-plain btn-sm" type="button">Cancelar</button>
+    </form>
+    <div class="gallery-bar">
+      <button id="g-all" class="link" type="button">Elegir todos</button>
+      <span id="g-sel" class="muted"></span>
+    </div>
+    <p class="g-status" id="g-status" role="status" hidden></p>
+    <div class="grid" id="g-grid"></div>
+    <p class="empty" id="g-empty" hidden></p>
+    <div class="gallery-actions">
+      <div id="g-move"></div>
+      <button id="g-share" class="btn btn-primary" type="button" disabled>Compartir</button>
+      <button id="g-download" class="btn btn-secondary" type="button" disabled>Descargar</button>
+      <button id="g-edit" class="btn btn-plain" type="button" disabled>Editar</button>
+      <button id="g-delete" class="btn btn-plain btn-danger-text" type="button" disabled>Borrar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-help" class="sheet sheet-tall" aria-labelledby="help-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="help-title">Steeky y WhatsApp</h2>
+      <button class="close" type="button" data-close>Cerrar</button>
+    </div>
+    <div class="help">
+      <h3>Los tres formatos</h3>
+      <ul class="formats-help">
+        <li><strong>Estático</strong> (de una foto o de un cuadro de video): WebP de 512 × 512, menos de 100 KB, fondo transparente.</li>
+        <li><strong>Animado</strong> (de un video, sin sonido): WebP animado de 512 × 512, hasta 10 s y 500 KB. Es el formato de los stickers animados de WhatsApp. También lo podés bajar como video, para crearlo desde WhatsApp.</li>
+        <li><strong>Con sonido</strong> (de un video): WhatsApp solo deja agregar sonido desde su propio editor, así que Steeky te prepara el video: recortado, cuadrado, con texto y borde. Después, en WhatsApp: stickers → <strong>Crear</strong> → elegís el video → botón de sonido → <strong>sonido original</strong>. Los stickers con sonido recién están llegando: si no ves el botón, actualizá WhatsApp. Como es un video, no puede tener el fondo transparente: elegís de qué color va.</li>
+      </ul>
+      <p>Para tenerlos a mano, la idea es mandártelos una vez y marcarlos como favoritos.</p>
+      <h3>Pasar tus stickers a WhatsApp desde la compu</h3>
+      <ol>
+        <li>Guardá el sticker y tocá <strong>Descargar sticker (.webp)</strong>.</li>
+        <li>Abrí tu chat con vos mismo («Mensaje para mí»).</li>
+        <li>Tocá el clip de <strong>Adjuntar</strong> y elegí <strong>Sticker</strong> (o «Nuevo sticker»). Subí el archivo y mandalo.</li>
+        <li>En el celu, tocá el sticker que te llegó y elegí <strong>Agregar a Favoritos</strong>. Queda en la estrellita de tus stickers.</li>
+      </ol>
+      <h3>Pasarlos desde el celu</h3>
+      <ol>
+        <li>Tocá <strong>Compartir</strong> y mandalo a tu chat de WhatsApp con vos mismo. Si llega como sticker, tocalo y elegí <strong>Agregar a Favoritos</strong>.</li>
+        <li>Si llega como foto, descargá el <strong>PNG</strong>. En WhatsApp abrí los stickers, tocá <strong>Crear sticker</strong> y elegí esa imagen: ya viene sin fondo, así que solo tenés que mandarla y marcarla como favorita.</li>
+      </ol>
+      <p class="muted">Los nombres de los menús cambian un poco según la versión de WhatsApp y el teléfono.</p>
+      <h3>Traer a Steeky los stickers que ya tenés</h3>
+      <p>En <strong>Mis stickers</strong>, entrá a la carpeta donde los quieras y tocá <strong>Importar</strong>. Podés elegir muchos archivos juntos, o un <strong>.zip</strong>: si el zip tiene carpetas adentro, se arman las mismas carpetas en Steeky. Los animados siguen animados y los repetidos no se duplican.</p>
+      <ol>
+        <li><strong>Android:</strong> WhatsApp guarda los stickers que recibiste, mandaste o marcaste como favoritos en <code>Android › media › com.whatsapp › WhatsApp › Media › WhatsApp Stickers</code>. En el selector de archivos, abrí el menú, elegí la memoria interna y andá hasta esa carpeta. Para elegir varios, mantené apretado uno y después tocá los demás.</li>
+        <li><strong>Si tu selector no muestra esa carpeta:</strong> conectá el celu a la compu por USB, copiá la carpeta <em>WhatsApp Stickers</em> e importá los archivos desde Steeky en la compu.</li>
+        <li><strong>iPhone:</strong> WhatsApp no deja sacar los stickers como archivos, así que no hay una forma directa de traerlos.</li>
+      </ol>
+      <h3>Tenerla como app</h3>
+      <p>En el celu, abrí esta página y elegí <strong>Agregar a pantalla de inicio</strong> en el menú del navegador. Tus stickers quedan guardados en este navegador; no hace falta cuenta.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
