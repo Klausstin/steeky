@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Steeky</title>
 <meta name="description" content="Hacé stickers para WhatsApp con tus fotos. Sin cuenta y sin publicidad.">
-<meta name="theme-color" content="#ff3e86">
+<meta name="theme-color" content="#4d38f0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steeky">
+<meta property="og:title" content="Steeky · Hacé tus stickers para WhatsApp">
+<meta property="og:description" content="Estáticos, animados y con sonido. Sin cuenta y sin publicidad.">
+<meta property="og:url" content="https://klausstin.github.io/steeky/">
+<meta property="og:image" content="https://klausstin.github.io/steeky/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +30,18 @@
 </head>
 <body>
 <header class="topbar">
-  <h1 class="brand"><span class="brand-word">Steeky</span></h1>
+  <h1 class="brand">
+    <svg class="logo" viewBox="0 -8 178 78" role="img" aria-label="Steeky">
+      <g transform="rotate(-6 84 40)">
+        <text class="logo-shadow" x="14" y="56">steeky</text>
+        <text class="logo-main" x="10" y="51">steeky</text>
+      </g>
+      <g transform="rotate(10 151 13)">
+        <polygon class="logo-star-shadow" transform="translate(4 5)" points="151.0,0.0 154.3,8.5 163.4,9.0 156.3,14.7 158.6,23.5 151.0,18.6 143.4,23.5 145.7,14.7 138.6,9.0 147.7,8.5"/>
+        <polygon class="logo-star" points="151.0,0.0 154.3,8.5 163.4,9.0 156.3,14.7 158.6,23.5 151.0,18.6 143.4,23.5 145.7,14.7 138.6,9.0 147.7,8.5"/>
+      </g>
+    </svg>
+  </h1>
   <nav class="top-actions" aria-label="Menú">
     <button id="btn-help" class="chip" type="button">Ayuda con WhatsApp</button>
     <button id="btn-gallery" class="chip chip-strong" type="button">Mis stickers <span id="gallery-count" class="count">0</span></button>

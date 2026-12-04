@@ -1,8 +1,14 @@
+<p align="center"><img src="docs/logo.png" alt="Steeky" width="300"></p>
+
 # Steeky
 
 Creador de stickers para WhatsApp que funciona en el navegador. Sin cuenta y sin publicidad.
 
 **Usalo acá:** https://klausstin.github.io/steeky/
+
+<p align="center"><img src="docs/steeky-celu.png" alt="Steeky en el celu, en modo claro y oscuro" width="520"></p>
+
+## Cómo se usa
 
 ![Cómo se hace un sticker con Steeky](docs/como-se-usa.png)
 
@@ -63,7 +69,12 @@ Y abrís http://localhost:5178.
 | `js/export.js` | WebP (estático y animado), MP4, ZIP, descargar y compartir |
 | `js/library.js` | Mis stickers: carpetas, filtros, importar y mover |
 | `js/store.js` | Guardado en el navegador (IndexedDB) |
-| `sw.js`, `manifest.webmanifest`, `icons/` | Para instalarla como app y usarla sin señal |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Para instalarla como app, usarla sin señal y la vista previa del link (`icons/og.png`) |
+
+## Marca
+
+- **Color:** violeta azulado `#4d38f0`, con la estrellita en amarillo `#ffd23f`.
+- **Logo "Troquel":** la palabra *steeky* recortada como un sticker, con borde blanco, sombra plana y un poquito inclinada. La letra es [Lilita One](https://fonts.google.com/specimen/Lilita+One).
 
 Librerías que se cargan desde jsDelivr: [@imgly/background-removal](https://github.com/imgly/background-removal-js) (recorte con IA) y [@jsquash/webp](https://github.com/jamsinclair/jSquash) (WebP en navegadores que no lo traen, como Safari).
 

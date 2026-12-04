@@ -1,6 +1,6 @@
 // Guarda la app para que abra aunque no haya señal. Siempre intenta la red primero
 // (así las actualizaciones llegan enseguida) y usa la copia guardada si no hay conexión.
-const CACHE = 'steeky-v2';
+const CACHE = 'steeky-v3';
 const SHELL = [
   './',
   'index.html',
@@ -13,7 +13,7 @@ const SHELL = [
   'js/library.js',
   'js/video.js',
   'manifest.webmanifest',
-  'icons/icon.svg',
+  'icons/favicon.png',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
 ];

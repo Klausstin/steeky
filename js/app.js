@@ -103,7 +103,7 @@ function draw(fast) {
     ctx.strokeRect(-w / 2 - 6, -h / 2 - 4, w + 12, h + 8);
     ctx.setLineDash([lw * 4, lw * 3]);
     ctx.lineWidth = lw;
-    ctx.strokeStyle = '#ff3e86';
+    ctx.strokeStyle = '#4d38f0'; // color de la marca
     ctx.strokeRect(-w / 2 - 6, -h / 2 - 4, w + 12, h + 8);
     ctx.restore();
   }
