@@ -74,7 +74,7 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
 }
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
@@ -538,6 +538,7 @@ dialog.sheet::backdrop { background: var(--overlay); }
 
 .folders {
   display: flex;
+  flex: none; /* no se achica: si hay muchas carpetas, scrollea dentro de sus 140px */
   flex-wrap: wrap;
   gap: 8px;
   max-height: 140px;
@@ -623,6 +624,7 @@ dialog.sheet::backdrop { background: var(--overlay); }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-auto-rows: max-content; /* filas siempre cuadradas: si no entran, scrollea en vez de aplastarlas */
   gap: 10px;
   overflow-y: auto;
   min-height: 0;
