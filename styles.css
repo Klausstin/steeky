@@ -508,6 +508,10 @@ dialog.sheet {
   dialog.sheet { margin: auto; border-radius: 24px; }
 }
 dialog.sheet::backdrop { background: var(--overlay); }
+/* Con una hoja abierta, la página de atrás queda quieta: deslizar el dedo sobre la hoja (o sobre el fondo oscuro)
+   no la mueve, y al llegar al final de la lista de stickers el gesto no "se pasa" a la página. */
+html:has(dialog:modal) { overflow: hidden; }
+dialog.sheet, .folders, .grid, .help { overscroll-behavior: contain; }
 .sheet-inner {
   display: flex;
   flex-direction: column;
