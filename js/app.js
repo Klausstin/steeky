@@ -147,6 +147,7 @@ function setSource(img, { demo = false } = {}) {
   const sctx = ctx2d(src);
   sctx.imageSmoothingQuality = 'high';
   sctx.drawImage(img, 0, 0, w, h);
+  offerCut(false);
   S.src = src;
   S.srcData = null;
   S.mask = makeCanvas(w, h);
@@ -273,6 +274,7 @@ function downloadMessage(pct) {
 }
 
 async function runAuto() {
+  offerCut(false);
   if (!S.src || !S.mask || S.busy) return;
   const token = S.token;
   setBusy('Preparando el recortador…', 0);
@@ -394,11 +396,27 @@ async function loadFile(file, { auto = true } = {}) {
   syncFormatUI();
   if (!auto) return;
   if (hasTransparency(S.src)) {
-    toast('Esta imagen ya viene sin fondo, así que no hizo falta recortarla.');
+    toast('Esta imagen ya viene sin fondo, así que no hace falta recortarla.');
   } else {
-    runAuto();
+    offerCut();
   }
 }
+
+// ---------- ¿Le quitamos el fondo? ----------
+// La foto queda entera y vos elegís: quitar el fondo con la IA, dejarla así,
+// o recortarla a mano (goma, varita) o con una forma (círculo, cuadrado, corazón).
+
+function offerCut(show = true) {
+  $('#cut-offer').hidden = !show;
+}
+$('#offer-auto').addEventListener('click', runAuto);
+$('#offer-keep').addEventListener('click', () => offerCut(false));
+$('#offer-more').addEventListener('click', () => {
+  offerCut(false);
+  setTab('cut');
+  const panel = $('.panel');
+  if (panel.getBoundingClientRect().top > innerHeight * 0.6) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 // ---------- Video: los tres formatos ----------
 // Estático: un cuadro del video, con todas las herramientas de foto.
@@ -476,6 +494,7 @@ function enterLive({ fit = true } = {}) {
   S.history = [];
   S.token++;
   S.view = { z: 1, cx: 256, cy: 256 };
+  offerCut(false);
   if (fit) fitToContent();
   else requestRender();
   syncCutPanel();
@@ -492,7 +511,7 @@ async function takeStill() {
   drawFrame(v, c);
   setSource(c);
   syncVideoBar();
-  if (!hasTransparency(c)) runAuto();
+  if (!hasTransparency(c)) offerCut();
 }
 
 function setFormat(fmt) {
@@ -851,6 +870,7 @@ function beginSingle(e) {
       g = { type: 'none' };
       return;
     }
+    offerCut(false);
     if (S.tool === 'wand') {
       g = { type: 'tap', p, x: e.clientX, y: e.clientY };
       return;
@@ -1090,6 +1110,7 @@ $('#shape-seg').addEventListener('click', (e) => {
   const b = e.target.closest('[data-shape]');
   if (!b) return;
   S.shape = b.dataset.shape;
+  if (S.shape !== 'free') offerCut(false);
   syncCutPanel();
   fitToContent();
 });
@@ -1481,6 +1502,7 @@ async function saveSound() {
 
 $('#btn-save').addEventListener('click', async () => {
   if (!S.src || S.busy) return;
+  offerCut(false);
   removeEmptyTexts();
   const btn = $('#btn-save');
   btn.disabled = true;

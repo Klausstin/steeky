@@ -198,6 +198,27 @@ button { cursor: pointer; }
   font-size: 13px;
   font-weight: 800;
 }
+/* Al elegir una foto, la foto queda entera y se pregunta qué hacer con el fondo. */
+.cut-offer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 14px 8px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--line);
+  text-align: center;
+}
+.cut-offer-q { margin: 0; font: 400 19px/1.15 var(--display); }
+.cut-offer-row { display: flex; gap: 8px; justify-content: center; width: 100%; }
+.cut-offer-row .btn { flex: 1 1 0; max-width: 190px; }
+.cut-offer .link { font-size: 14px; }
 .busy {
   position: absolute;
   inset: 0;

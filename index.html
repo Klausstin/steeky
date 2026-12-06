@@ -54,6 +54,14 @@
       <canvas id="stage" width="512" height="512" aria-label="Vista previa del sticker (512 × 512)"></canvas>
       <span class="badge" id="demo-badge">Ejemplo · elegí una foto</span>
       <button class="zoom-reset" id="zoom-reset" type="button" hidden>Ver todo</button>
+      <div class="cut-offer" id="cut-offer" role="group" aria-labelledby="cut-offer-q" hidden>
+        <p class="cut-offer-q" id="cut-offer-q">¿Le quitamos el fondo?</p>
+        <div class="cut-offer-row">
+          <button id="offer-auto" class="btn btn-primary btn-sm" type="button">Quitar fondo</button>
+          <button id="offer-keep" class="btn btn-secondary btn-sm" type="button">Dejarla así</button>
+        </div>
+        <button id="offer-more" class="link" type="button">Recortar a mano o con una forma</button>
+      </div>
       <div class="busy" id="busy" hidden>
         <div class="spinner" aria-hidden="true"></div>
         <p id="busy-text" role="status">Recortando…</p>
