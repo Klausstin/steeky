@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Steeky Paquetes</string>
+    <string name="title">Tus paquetes</string>
+    <string name="subtitle">Los paquetes que mandás desde Steeky quedan acá. Desde acá los agregás a WhatsApp.</string>
+    <string name="add_to_whatsapp">Agregar a WhatsApp</string>
+    <string name="add">Agregar</string>
+    <string name="in_whatsapp">En WhatsApp ✓</string>
+    <string name="open_steeky">Abrir Steeky</string>
+    <string name="empty_title">Todavía no hay paquetes</string>
+    <string name="empty_steps">1. Abrí Steeky y andá a Mis stickers.\n2. Entrá a una carpeta y tocá Agregar a WhatsApp.\n3. Tocá Compartir y elegí Steeky Paquetes.\n4. WhatsApp te pregunta si querés agregar el paquete: tocá Agregar.</string>
+    <string name="more_hint">Para sumar más: en Steeky, Mis stickers → entrá a una carpeta → Agregar a WhatsApp.</string>
+    <string name="receiving">Recibiendo los stickers…</string>
+    <string name="not_steeky">Esto no es un paquete de Steeky. Abrí Steeky, andá a Mis stickers, entrá a una carpeta y tocá Agregar a WhatsApp.</string>
+    <string name="read_error">No se pudo leer el paquete. Probá compartirlo de nuevo desde Steeky.</string>
+    <string name="added_ok">¡Listo! «%1$s» ya está en WhatsApp.</string>
+    <string name="pack_ready">Recibiste «%1$s».</string>
+    <string name="packs_ready" tools:ignore="PluralsCandidate">Recibiste %1$d paquetes. Tocá Agregar en cada uno: WhatsApp pide confirmarlos de a uno.</string>
+    <string name="pack_updated">Actualizaste «%1$s». Ya estaba en WhatsApp: los cambios aparecen solos (puede tardar un rato).</string>
+    <string name="pack_same">«%1$s» ya estaba en WhatsApp, sin cambios.</string>
+    <string name="no_whatsapp_long">No encontré WhatsApp en este celu. Instalalo o actualizalo y volvé a tocar Agregar.</string>
+    <string name="not_added_detail">WhatsApp no agregó el paquete. Esto es lo que dijo:\n\n%1$s</string>
+    <string name="pack_detail_static" tools:ignore="PluralsCandidate">%1$d stickers</string>
+    <string name="pack_detail_animated" tools:ignore="PluralsCandidate">%1$d stickers animados</string>
+    <string name="delete">Borrar paquete</string>
+    <string name="close">Cerrar</string>
+    <string name="delete_message">%1$s. Si borrás este paquete, también se va de WhatsApp. Lo podés volver a mandar desde Steeky cuando quieras.</string>
+    <string name="deleted">Borraste «%1$s».</string>
+</resources>

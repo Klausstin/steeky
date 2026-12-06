@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+// La llave para firmar está fuera del repo, en ~/.steeky (ver android/README.md).
+// Sin ella, se firma con la llave de prueba de esta compu.
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (!keystoreFile.exists()) {
+    keystoreFile = new File(System.getProperty('user.home'), '.steeky/keystore.properties')
+}
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'io.github.klausstin.steeky'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'io.github.klausstin.steeky'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+        // Avisos de versiones nuevas: no son errores de la app.
+        disable 'AndroidGradlePluginVersion', 'GradleDependency', 'NewerVersionAvailable'
+    }
+}
+
+dependencies {
+    // Solo para las pruebas: corren en la compu, sin celu (ver app/src/test).
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+}

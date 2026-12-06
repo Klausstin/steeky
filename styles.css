@@ -645,6 +645,10 @@ dialog.sheet, .folders, .grid, .help { overscroll-behavior: contain; }
 .g-tag-sound { background: var(--brand); color: var(--on-brand); }
 
 .gallery-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wa-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wa-notes { margin: 0; padding: 10px 12px 10px 30px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-deep); display: grid; gap: 6px; }
+.wa-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.wa-steps .muted { font-size: 14px; }
 .muted { color: var(--muted); }
 .grid {
   display: grid;

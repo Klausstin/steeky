@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#4D38F0</color>
+    <color name="brand_ink">#FFFFFF</color>
+    <color name="bg">#F6F5FF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E3E0FA</color>
+    <color name="ink">#16142B</color>
+    <color name="muted">#5F5B7A</color>
+    <color name="ok">#137A3D</color>
+    <color name="error_bg">#FDECEC</color>
+    <color name="error_ink">#9B1C1C</color>
+    <color name="info_bg">#ECE9FF</color>
+    <color name="info_ink">#2B1FA0</color>
+</resources>

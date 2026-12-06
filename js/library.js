@@ -5,6 +5,7 @@ import {
   encodeWebp, toBlob, makeZip, readZip, download, canShareFiles, shareFiles, stamp, videoExt,
 } from './export.js';
 import { openVideo, closeVideo, seek, isVideoFile } from './video.js';
+import { isAndroid, openPacks, initPacks } from './whatsapp.js';
 
 // Formato de cada sticker: estático, animado o video con sonido (los viejos no lo tenían guardado).
 export const kindOf = (rec) => rec.kind || (rec.animated ? 'animated' : 'static');
@@ -298,7 +299,27 @@ function renderGrid() {
   }
 }
 
+// "Agregar a WhatsApp": en Android, arma paquetes con lo que se ve (la carpeta abierta y el filtro).
+function syncWhatsApp() {
+  const list = visible().filter((it) => kindOf(it) !== 'sound');
+  const show = isAndroid() && list.length > 0;
+  $('#g-wa').hidden = !show;
+  if (!show) return;
+  const f = folderById(L.active);
+  $('#g-wa-hint').textContent = f
+    ? 'Esta carpeta, como paquete de stickers.'
+    : L.active === 'none' ? 'Los stickers sin carpeta, como paquete.' : 'Todos estos stickers, en paquetes.';
+}
+
+function packTarget() {
+  const f = folderById(L.active);
+  if (f) return { baseId: f.id, name: f.name };
+  if (L.active === 'none') return { baseId: 'sin-carpeta', name: 'Sin carpeta' };
+  return { baseId: 'todos', name: 'Steeky' };
+}
+
 function syncBar() {
+  syncWhatsApp();
   const list = visible();
   const n = L.sel.size;
   $('#g-sel').textContent = n ? `${plural(n, 'elegido', 'elegidos')}` : list.length ? 'Tocá los stickers para elegirlos' : '';
@@ -653,6 +674,8 @@ export function initLibrary(opts) {
     if (res === 'error') api.toast('No se pudo compartir. Probá con Descargar.', 'error');
   });
   $('#g-download').addEventListener('click', downloadSelected);
+  initPacks(api);
+  $('#g-wa-add').addEventListener('click', () => openPacks(visible(), packTarget(), api));
   $('#g-formats').addEventListener('click', (e) => {
     const b = e.target.closest('[data-kind]');
     if (!b) return;

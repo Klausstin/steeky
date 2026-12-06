@@ -52,7 +52,7 @@ async function encodeFrame(canvas, q) {
 
 const ascii = (u8, a, b) => String.fromCharCode(...u8.subarray(a, b));
 
-function webpChunks(u8) {
+export function webpChunks(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
   const out = [];
   let p = 12;
@@ -178,7 +178,7 @@ const CRC_TABLE = (() => {
   return t;
 })();
 
-function crc32(u8) {
+export function crc32(u8) {
   let c = 0xffffffff;
   for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;

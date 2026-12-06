@@ -1,0 +1,9 @@
+# Lo que arma Gradle y la configuración de esta compu
+.gradle/
+build/
+app/build/
+local.properties
+# La llave para firmar la app vive fuera del repo
+keystore.properties
+*.jks
+*.keystore
