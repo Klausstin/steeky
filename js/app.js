@@ -41,7 +41,7 @@ const S = {
   tf: { x: 256, y: 256, scale: 1, rot: 0, flip: false },
   fitScale: 1,
   shape: 'free',
-  outline: { width: 12, color: '#ffffff', shadow: true },
+  outline: { width: 0, color: '#ffffff', shadow: false }, // sin borde ni sombra: son opcionales (pestaña Borde)
   texts: [],
   sel: null,
   tab: 'move',

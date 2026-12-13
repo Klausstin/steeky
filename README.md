@@ -16,7 +16,7 @@ Creador de stickers para WhatsApp que funciona en el navegador. Sin cuenta y sin
 
 - **Quitar el fondo es opcional.** Cuando elegís una foto, queda entera y vos decidís: quitarle el fondo con la IA, recortarla a mano (goma, varita) o con una forma, o dejarla así. La IA corre en tu celu o tu compu: las fotos no se suben a ningún lado. La primera vez baja el modelo (unos 40 MB) y después queda guardado.
 - **Retoques:** goma, recuperar, varita para fondos lisos, zoom con dos dedos y formas (círculo, cuadrado, corazón).
-- **Borde blanco y sombra**, como los stickers de siempre, y **texto** con cinco letras, colores y contorno.
+- **Borde y sombra opcionales**: por defecto el sticker va sin borde; en la pestaña Borde le podés poner el borde troquelado (blanco o de color) y sombra. También **texto** con cinco letras, colores y contorno.
 - **Mis stickers:** todo queda guardado en el navegador, ordenado en **carpetas** y con filtro por formato. Se puede importar (archivos sueltos o un `.zip`, que si tiene carpetas las arma igual) y descargar varios juntos.
 
 ## Los tres formatos
