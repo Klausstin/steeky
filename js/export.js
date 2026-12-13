@@ -1,4 +1,5 @@
 // Exportar: WebP de menos de 100 KB (requisito de WhatsApp), PNG, ZIP, descargar y compartir.
+import { inApp, sendToApp, saveInApp } from './native.js';
 
 // Safari todavía no sabe codificar WebP desde un canvas: en ese caso usamos un codificador WASM.
 const WEBP_FALLBACK = 'https://cdn.jsdelivr.net/npm/@jsquash/webp@1.5.0/encode.js';
@@ -284,6 +285,11 @@ export async function readZip(blob) {
 // ---------- Descargar y compartir ----------
 
 export function download(blob, name) {
+  // En la app de Android no hay descargas como en el navegador: la app lo guarda en la galería.
+  if (inApp) {
+    saveInApp(blob, name);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -295,6 +301,7 @@ export function download(blob, name) {
 }
 
 export function canShareFiles(files) {
+  if (inApp) return files.length > 0;
   try {
     return !!navigator.canShare && navigator.canShare({ files });
   } catch {
@@ -303,6 +310,15 @@ export function canShareFiles(files) {
 }
 
 export async function shareFiles(files) {
+  if (inApp) {
+    try {
+      await sendToApp('share', files);
+      return 'ok';
+    } catch (err) {
+      console.error(err);
+      return 'error';
+    }
+  }
   try {
     await navigator.share({ files });
     return 'ok';

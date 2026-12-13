@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo que Steeky comparte con otras apps sale de acá (ver Bridge y MainActivity.share). -->
+<paths>
+    <cache-path name="bridge" path="bridge/" />
+</paths>

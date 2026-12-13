@@ -11,6 +11,8 @@ import {
 } from './video.js';
 import * as store from './store.js';
 import * as library from './library.js';
+import { isAndroid } from './whatsapp.js';
+import { setNotifier } from './native.js';
 
 const $ = (sel) => document.querySelector(sel);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1585,6 +1587,11 @@ function openSaved(rec) {
   $('#saved-png').hidden = kind !== 'static';
   $('#saved-asvideo').hidden = kind !== 'animated' || !savedFrames || !pickVideoMime();
   $('#saved-share').hidden = !canShareFiles([file]);
+  // En Android, lo principal es mandar la carpeta a WhatsApp como paquete (los de sonido no pueden).
+  const wa = isAndroid() && kind !== 'sound';
+  $('#saved-wa').hidden = !wa;
+  $('#saved-share').classList.toggle('btn-primary', !wa);
+  $('#saved-share').classList.toggle('btn-secondary', wa);
   savedPicker.fill();
   $('#dlg-saved').showModal();
 }
@@ -1592,6 +1599,9 @@ $('#dlg-saved').addEventListener('close', () => {
   $('#saved-video').pause();
 });
 
+$('#saved-wa').addEventListener('click', () => {
+  if (savedRec) library.addFolderToWhatsApp(savedRec.folder).catch((err) => console.error(err));
+});
 $('#saved-share').addEventListener('click', async () => {
   const res = await shareFiles([library.stickerFile(savedRec)]);
   if (res === 'error') toast('No se pudo compartir. Probá con Descargar.', 'error');
@@ -1637,6 +1647,14 @@ document.querySelectorAll('dialog').forEach((d) => {
   });
   d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
 });
+
+// En la app de Android, el botón Atrás primero cierra la ventanita que esté abierta (MainActivity.goBack).
+window.steekyBack = () => {
+  const open = [...document.querySelectorAll('dialog[open]')];
+  if (!open.length) return false;
+  open[open.length - 1].close();
+  return true;
+};
 
 let toastTimer = 0;
 function toast(msg, kind = 'info') {
@@ -1684,6 +1702,7 @@ async function boot() {
       toast(id ? 'Listo, quedó en esa carpeta. Los próximos también van ahí.' : 'Listo, quedó sin carpeta.');
     },
   });
+  setNotifier(toast);
   library.initLibrary({ toast, openInEditor }).catch(() => {});
   makeSwatches($('#v-bg'), VIDEO_BACKGROUNDS, (c) => {
     if (!S.vid) return;

@@ -3,6 +3,8 @@
     <color name="brand">#4D38F0</color>
     <color name="brand_ink">#FFFFFF</color>
     <color name="bg">#F6F5FF</color>
+    <!-- El fondo de la página de Steeky (la variable paper de styles.css) -->
+    <color name="paper">#F4F2FF</color>
     <color name="card">#FFFFFF</color>
     <color name="line">#E3E0FA</color>
     <color name="ink">#16142B</color>

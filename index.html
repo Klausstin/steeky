@@ -253,6 +253,7 @@
         <p class="note">Quedó guardado en <strong>Mis stickers</strong>, en la carpeta:</p>
         <div id="saved-folder"></div>
         <div class="col-actions">
+          <button id="saved-wa" class="btn btn-primary" type="button" hidden>Agregar a WhatsApp</button>
           <button id="saved-share" class="btn btn-primary" type="button">Compartir</button>
           <button id="saved-webp" class="btn btn-secondary" type="button">Descargar sticker (.webp)</button>
           <button id="saved-asvideo" class="btn btn-plain" type="button" hidden>Descargar como video</button>
@@ -294,6 +295,7 @@
     <div class="wa-row" id="g-wa" hidden>
       <button id="g-wa-add" class="btn btn-primary btn-sm" type="button">Agregar a WhatsApp</button>
       <span class="muted" id="g-wa-hint"></span>
+      <button id="g-wa-list" class="link app-only" type="button">Tus paquetes</button>
     </div>
     <div class="gallery-bar">
       <button id="g-all" class="link" type="button">Elegir todos</button>
@@ -320,14 +322,22 @@
     </div>
     <p class="meta" id="wa-summary"></p>
     <ul class="wa-notes" id="wa-notes" hidden></ul>
-    <ol class="wa-steps">
-      <li><strong>Una sola vez:</strong> instalá la app <strong>Steeky Paquetes</strong>. <a id="wa-get" class="link" href="#">Bajar la app</a><br><span class="muted">Es gratis y no está en la Play Store, así que Android te va a pedir permiso para instalarla: dale permiso a Chrome.</span></li>
-      <li>Tocá <strong>Compartir con Steeky Paquetes</strong> y elegí <strong>Steeky Paquetes</strong> en el menú.</li>
-      <li>WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>.</li>
+    <ol class="wa-steps app-only">
+      <li>Tocá <strong>Agregar a WhatsApp</strong>.</li>
+      <li>WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>. Listo, ya está con tus stickers.</li>
     </ol>
+    <div class="web-only">
+      <p class="wa-lead">Para que entren a WhatsApp como paquete hace falta la app <strong>Steeky</strong> (Android): WhatsApp solo acepta paquetes que vienen de una app instalada, no de una página.</p>
+      <ol class="wa-steps">
+        <li><strong>Una sola vez:</strong> instalá la app <strong>Steeky</strong>. <a id="wa-get" class="link" href="#">Bajar la app</a><br><span class="muted">Es gratis y no está en la Play Store, así que Android te va a pedir permiso para instalarla: dale permiso a Chrome.</span></li>
+        <li>Tocá <strong>Pasar a la app Steeky</strong> y en el menú elegí <strong>Steeky</strong>. <span class="muted">No elijas WhatsApp: le llegaría una imagen, no los stickers.</span></li>
+        <li>WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>.</li>
+      </ol>
+    </div>
     <div class="col-actions">
       <button id="wa-share" class="btn btn-primary" type="button" disabled>Preparando…</button>
     </div>
+    <p class="note web-only"><strong>Más fácil:</strong> hacé los stickers directamente en la app Steeky. Ahí «Agregar a WhatsApp» va directo, sin pasar por el menú Compartir. <a id="wa-open" class="link" href="#">Abrir la app</a></p>
     <p class="note">Si después le sumás stickers a la carpeta, volvé a tocar Agregar a WhatsApp: el paquete se actualiza solo.</p>
   </div>
 </dialog>
@@ -353,13 +363,21 @@
         <li>Tocá el clip de <strong>Adjuntar</strong> y elegí <strong>Sticker</strong> (o «Nuevo sticker»). Subí el archivo y mandalo.</li>
         <li>En el celu, tocá el sticker que te llegó y elegí <strong>Agregar a Favoritos</strong>. Queda en la estrellita de tus stickers.</li>
       </ol>
-      <h3>Agregar paquetes enteros (Android)</h3>
-      <p>Con la app <strong>Steeky Paquetes</strong>, una carpeta entera entra a WhatsApp como paquete, igual que con las apps de stickers.</p>
-      <ol>
-        <li>Una sola vez: <a class="link" href="https://github.com/Klausstin/steeky/releases/latest/download/steeky-paquetes.apk">bajá e instalá Steeky Paquetes</a>. Como no está en la Play Store, Android te pide permiso para instalarla.</li>
-        <li>En <strong>Mis stickers</strong>, entrá a una carpeta y tocá <strong>Agregar a WhatsApp</strong>.</li>
-        <li>Tocá <strong>Compartir con Steeky Paquetes</strong> y elegí <strong>Steeky Paquetes</strong>. WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>.</li>
+      <h3>Agregar paquetes a WhatsApp (Android)</h3>
+      <p>Como en cualquier app de stickers: una carpeta entera entra a WhatsApp como paquete y te quedan todos juntos en el panel de stickers.</p>
+      <ol class="app-only">
+        <li>Hacé tus stickers y guardalos en una carpeta.</li>
+        <li>Tocá <strong>Agregar a WhatsApp</strong> (aparece al guardar un sticker y en <strong>Mis stickers</strong>).</li>
+        <li>WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>.</li>
       </ol>
+      <div class="web-only">
+        <p>Para eso hace falta la app <strong>Steeky</strong>: WhatsApp solo acepta paquetes que vienen de una app instalada, no de una página.</p>
+        <ol>
+          <li>Una sola vez: <a class="link" href="https://github.com/Klausstin/steeky/releases/latest/download/steeky.apk">bajá e instalá la app Steeky</a>. Como no está en la Play Store, Android te pide permiso para instalarla.</li>
+          <li>Abrí la app y hacé tus stickers ahí. Al tocar <strong>Agregar a WhatsApp</strong>, WhatsApp te pregunta si querés agregar el paquete: tocá <strong>Agregar</strong>.</li>
+          <li>¿Ya hiciste stickers acá, en el navegador? En <strong>Mis stickers</strong> tocá <strong>Agregar a WhatsApp</strong> → <strong>Pasar a la app Steeky</strong> y en el menú elegí <strong>Steeky</strong> (no WhatsApp).</li>
+        </ol>
+      </div>
       <p>Cada paquete lleva entre 3 y 30 stickers, y WhatsApp no mezcla quietos con animados: si hace falta, Steeky arma varios. Los stickers con sonido no pueden ir en paquetes. En iPhone no se puede: Apple no deja instalar apps por fuera de su tienda.</p>
       <h3>Pasarlos desde el celu</h3>
       <ol>
@@ -374,8 +392,10 @@
         <li><strong>Si tu selector no muestra esa carpeta:</strong> conectá el celu a la compu por USB, copiá la carpeta <em>WhatsApp Stickers</em> e importá los archivos desde Steeky en la compu.</li>
         <li><strong>iPhone:</strong> WhatsApp no deja sacar los stickers como archivos, así que no hay una forma directa de traerlos.</li>
       </ol>
-      <h3>Tenerla como app</h3>
-      <p>En el celu, abrí esta página y elegí <strong>Agregar a pantalla de inicio</strong> en el menú del navegador. Tus stickers quedan guardados en este navegador; no hace falta cuenta.</p>
+      <div class="web-only">
+        <h3>Tenerla como app</h3>
+        <p>En Android, lo mejor es <a class="link" href="https://github.com/Klausstin/steeky/releases/latest/download/steeky.apk">la app Steeky</a>: es esta misma página, pero agrega los paquetes directo a WhatsApp. En iPhone, abrí esta página y elegí <strong>Agregar a pantalla de inicio</strong> en el menú del navegador. Tus stickers quedan guardados donde los hiciste (la app o el navegador); no hace falta cuenta.</p>
+      </div>
     </div>
   </div>
 </dialog>

@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Steeky es una página: la app la abre adentro (MainActivity). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Para saber si un paquete ya está en WhatsApp (o en WhatsApp Business). -->
     <queries>
         <package android:name="com.whatsapp" />
@@ -16,14 +19,32 @@
         android:theme="@style/AppTheme"
         tools:ignore="DataExtractionRules">
 
-        <!-- La pantalla de paquetes. También recibe el archivo que comparte Steeky (un PNG con los stickers adentro). -->
+        <!-- Steeky: la página adentro de la app. Girar el celu no la vuelve a cargar (no se pierde lo que
+             estás haciendo). steeky://abrir la abre desde Chrome. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="33">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="steeky" />
+            </intent-filter>
+        </activity>
+
+        <!-- Los paquetes: los agrega a WhatsApp. Los recibe de Steeky en la app y, compartidos, de Steeky
+             en Chrome (un PNG con los stickers adentro). -->
+        <activity
+            android:name=".PacksActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -38,5 +59,16 @@
             android:enabled="true"
             android:exported="true"
             android:readPermission="com.whatsapp.sticker.READ" />
+
+        <!-- Lo que se comparte desde Steeky (Compartir) sale de acá, solo para la app que lo recibe. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

@@ -38,7 +38,8 @@ WhatsApp solo deja agregar sonido a un sticker desde su propio editor, a partir 
 
 - **Desde la compu:** en WhatsApp Web, abrí tu chat con vos mismo → Adjuntar → **Sticker** → elegí el archivo. Después, en el celu, tocá el sticker y elegí **Agregar a Favoritos**.
 - **Desde el celu:** tocá **Compartir** y mandátelo. Si llega como foto, en WhatsApp andá a los stickers → **Crear sticker** y elegí el PNG.
-- **Paquetes enteros (Android):** con la app [Steeky Paquetes](https://github.com/Klausstin/steeky/releases/latest/download/steeky-paquetes.apk), una carpeta entra a WhatsApp como paquete, como con las apps de stickers. En **Mis stickers**, entrá a una carpeta → **Agregar a WhatsApp** → **Compartir con Steeky Paquetes** → en WhatsApp, **Agregar**. Cada paquete lleva de 3 a 30 stickers, sin mezclar quietos con animados (si hace falta, Steeky arma varios). Los de sonido no pueden ir en paquetes. La app no está en la Play Store, así que Android pide permiso para instalarla. En iPhone no se puede: Apple no deja instalar apps por fuera de su tienda.
+- **Paquetes enteros (Android):** con la [app Steeky](https://github.com/Klausstin/steeky/releases/latest/download/steeky.apk), una carpeta entra a WhatsApp como paquete, como con cualquier app de stickers. La app es esta misma página, pero puede hablar con WhatsApp: al guardar un sticker (o en **Mis stickers**) tocás **Agregar a WhatsApp** y WhatsApp pregunta si lo agregás. Cada paquete lleva de 3 a 30 stickers, sin mezclar quietos con animados (si hace falta, Steeky arma varios). Los de sonido no pueden ir en paquetes. La app no está en la Play Store, así que Android pide permiso para instalarla. En iPhone no se puede: Apple no deja instalar apps por fuera de su tienda.
+- **Stickers hechos en Chrome:** en **Mis stickers** → **Agregar a WhatsApp** → **Pasar a la app Steeky**, y en el menú elegís **Steeky** (no WhatsApp: le llegaría solo una imagen que explica que es un paquete).
 
 ### Traer los stickers que ya tenés en WhatsApp
 
@@ -46,7 +47,7 @@ En Android, WhatsApp los guarda en `Android/media/com.whatsapp/WhatsApp/Media/Wh
 
 ## Tenerla como app
 
-En el celu, abrí el link y elegí **Agregar a pantalla de inicio** en el menú del navegador. Funciona aunque no haya señal (salvo el recorte automático la primera vez).
+En Android, instalá la [app Steeky](https://github.com/Klausstin/steeky/releases/latest/download/steeky.apk): además agrega los paquetes directo a WhatsApp. En iPhone, abrí el link y elegí **Agregar a pantalla de inicio** en el menú del navegador. Funciona aunque no haya señal (salvo el recorte automático la primera vez).
 
 ## Para correrla en tu compu
 
@@ -71,7 +72,8 @@ Y abrís http://localhost:5178.
 | `js/library.js` | Mis stickers: carpetas, filtros, importar y mover |
 | `js/store.js` | Guardado en el navegador (IndexedDB) |
 | `js/whatsapp.js` | «Agregar a WhatsApp»: arma los paquetes y se los pasa a la app de Android |
-| `android/` | La app Steeky Paquetes, que agrega los paquetes a WhatsApp (ver [android/README.md](android/README.md)) |
+| `js/native.js` | El puente con la app de Android: guardar en la galería, compartir y agregar paquetes |
+| `android/` | La app Steeky de Android: la página adentro, más lo que agrega los paquetes a WhatsApp (ver [android/README.md](android/README.md)) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Para instalarla como app, usarla sin señal y la vista previa del link (`icons/og.png`) |
 
 ## Marca

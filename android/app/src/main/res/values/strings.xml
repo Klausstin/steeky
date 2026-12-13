@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Steeky Paquetes</string>
+    <string name="app_name">Steeky</string>
     <string name="title">Tus paquetes</string>
-    <string name="subtitle">Los paquetes que mandás desde Steeky quedan acá. Desde acá los agregás a WhatsApp.</string>
+    <string name="subtitle">Los paquetes que mandaste a WhatsApp desde Steeky. Tocá uno para borrarlo.</string>
     <string name="add_to_whatsapp">Agregar a WhatsApp</string>
     <string name="add">Agregar</string>
     <string name="in_whatsapp">En WhatsApp ✓</string>
     <string name="open_steeky">Abrir Steeky</string>
     <string name="empty_title">Todavía no hay paquetes</string>
-    <string name="empty_steps">1. Abrí Steeky y andá a Mis stickers.\n2. Entrá a una carpeta y tocá Agregar a WhatsApp.\n3. Tocá Compartir y elegí Steeky Paquetes.\n4. WhatsApp te pregunta si querés agregar el paquete: tocá Agregar.</string>
+    <string name="empty_steps">1. Abrí Steeky (el botón de abajo) y andá a Mis stickers.\n2. Entrá a una carpeta y tocá Agregar a WhatsApp.\n3. WhatsApp te pregunta si querés agregar el paquete: tocá Agregar.</string>
     <string name="more_hint">Para sumar más: en Steeky, Mis stickers → entrá a una carpeta → Agregar a WhatsApp.</string>
     <string name="receiving">Recibiendo los stickers…</string>
-    <string name="not_steeky">Esto no es un paquete de Steeky. Abrí Steeky, andá a Mis stickers, entrá a una carpeta y tocá Agregar a WhatsApp.</string>
-    <string name="read_error">No se pudo leer el paquete. Probá compartirlo de nuevo desde Steeky.</string>
+    <string name="not_steeky">Esto no es un paquete de Steeky. Abrí Steeky (el botón de abajo), andá a Mis stickers, entrá a una carpeta y tocá Agregar a WhatsApp.</string>
+    <string name="read_error">No se pudo leer el paquete. Probá de nuevo desde Steeky.</string>
     <string name="added_ok">¡Listo! «%1$s» ya está en WhatsApp.</string>
     <string name="pack_ready">Recibiste «%1$s».</string>
     <string name="packs_ready" tools:ignore="PluralsCandidate">Recibiste %1$d paquetes. Tocá Agregar en cada uno: WhatsApp pide confirmarlos de a uno.</string>

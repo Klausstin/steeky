@@ -649,6 +649,9 @@ dialog.sheet, .folders, .grid, .help { overscroll-behavior: contain; }
 .wa-notes { margin: 0; padding: 10px 12px 10px 30px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-deep); display: grid; gap: 6px; }
 .wa-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
 .wa-steps .muted { font-size: 14px; }
+.wa-lead { margin: 0 0 10px; }
+/* Lo que se ve solo adentro de la app de Android o solo en el navegador (native.js pone .in-app). */
+html:not(.in-app) .app-only, .in-app .web-only { display: none !important; }
 .muted { color: var(--muted); }
 .grid {
   display: grid;

@@ -6,6 +6,7 @@ import {
 } from './export.js';
 import { openVideo, closeVideo, seek, isVideoFile } from './video.js';
 import { isAndroid, openPacks, initPacks } from './whatsapp.js';
+import { showPacks } from './native.js';
 
 // Formato de cada sticker: estático, animado o video con sonido (los viejos no lo tenían guardado).
 export const kindOf = (rec) => rec.kind || (rec.animated ? 'animated' : 'static');
@@ -631,6 +632,20 @@ export async function openLibrary() {
   if (!dlg.open) dlg.showModal();
 }
 
+/** Los stickers de una carpeta (null: los que no tienen carpeta) que pueden ir en un paquete de WhatsApp. */
+export async function packStickers(folderId) {
+  await refresh();
+  const f = folderById(folderId);
+  const recs = L.items.filter((it) => (f ? it.folder === f.id : !folderById(it.folder)) && kindOf(it) !== 'sound');
+  return { recs, target: f ? { baseId: f.id, name: f.name } : { baseId: 'sin-carpeta', name: 'Sin carpeta' } };
+}
+
+/** "Agregar a WhatsApp" desde el sticker recién guardado: manda la carpeta donde quedó. */
+export async function addFolderToWhatsApp(folderId) {
+  const { recs, target } = await packStickers(folderId);
+  openPacks(recs, target, api);
+}
+
 export async function setStickerFolder(rec, folderId) {
   rec.folder = folderId;
   rememberFolder(folderId);
@@ -676,6 +691,7 @@ export function initLibrary(opts) {
   $('#g-download').addEventListener('click', downloadSelected);
   initPacks(api);
   $('#g-wa-add').addEventListener('click', () => openPacks(visible(), packTarget(), api));
+  $('#g-wa-list').addEventListener('click', () => showPacks().catch(() => {}));
   $('#g-formats').addEventListener('click', (e) => {
     const b = e.target.closest('[data-kind]');
     if (!b) return;
